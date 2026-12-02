@@ -9,6 +9,7 @@
             --primary: #0f172a;
             --primary-accent: #0284c7;
             --whatsapp-green: #16a34a;
+            --plantao-red: #dc2626;
             --bg-body: #f8fafc;
             --card-bg: #ffffff;
             --border-color: #e2e8f0;
@@ -150,6 +151,10 @@
             color: var(--primary);
             padding-right: 16px;
             line-height: 1.3;
+        }
+
+        .col-setor.plantao {
+            color: var(--plantao-red);
         }
 
         .whats-badge {
@@ -354,9 +359,11 @@
                 const targetAttr = item.whatsapp ? `target="_blank" rel="noopener noreferrer"` : '';
                 const btnClass = item.whatsapp ? 'phone-btn whatsapp' : 'phone-btn';
                 const whatsIcon = item.whatsapp ? `<span class="whats-badge" title="Atendimento via WhatsApp">${whatsappSvg}</span>` : '';
+                const isPlantao = normalizeText(item.setor).includes('plantao');
+                const setorClass = isPlantao ? 'col-setor plantao' : 'col-setor';
 
                 row.innerHTML = `
-                    <div class="col-setor">
+                    <div class="${setorClass}">
                         <span>${item.setor}</span>
                         ${whatsIcon}
                     </div>
